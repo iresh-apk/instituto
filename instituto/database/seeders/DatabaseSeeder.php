@@ -4,49 +4,80 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use App\Models\Alumno;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Primero crear los roles
+        $this->call(RolesTableSeeder::class);
 
-        User::factory()->create([
+        // Usuario Admin
+        $admin = User::create([
             'name' => 'Admin',
             'email' => 'admin@instituto.com',
             'password' => bcrypt('password'),
         ]);
+        $admin->assignRole('admin');
 
-        // Crear alumnos de ejemplo
+        // Usuario Profesor
+        $teacher = User::create([
+            'name' => 'Profesor Pedro',
+            'email' => 'profesor@instituto.com',
+            'password' => bcrypt('password'),
+        ]);
+        $teacher->assignRole('teacher');
+
+        // Usuario Estudiante
+        $student = User::create([
+            'name' => 'Estudiante Maria',
+            'email' => 'estudiante@instituto.com',
+            'password' => bcrypt('password'),
+        ]);
+        $student->assignRole('student');
+
+        // Alumnos de prueba (como en el mockup)
         Alumno::create([
-            'nombre' => 'Juan',
-            'apellidos' => 'García López',
-            'email' => 'juan.garcia@ejemplo.com',
-            'dni' => '12345678A',
-            'f_nac' => '2000-05-15',
+            'nombre' => 'D. Alex',
+            'apellidos' => 'Granado',
+            'email' => 'patricia71@example.net',
+            'dni' => '75761425-T',
+            'f_nac' => '2009-11-30',
         ]);
 
         Alumno::create([
-            'nombre' => 'María',
-            'apellidos' => 'Martínez Ruiz',
-            'email' => 'maria.martinez@ejemplo.com',
-            'dni' => '87654321B',
-            'f_nac' => '2001-03-22',
+            'nombre' => 'Jesus',
+            'apellidos' => 'Baca',
+            'email' => 'marcos53@example.com',
+            'dni' => '14946918-T',
+            'f_nac' => '2020-02-04',
         ]);
 
         Alumno::create([
-            'nombre' => 'Carlos',
-            'apellidos' => 'Fernández Sánchez',
-            'email' => 'carlos.fernandez@ejemplo.com',
-            'dni' => '11223344C',
-            'f_nac' => '1999-11-08',
+            'nombre' => 'Vera',
+            'apellidos' => 'Saez',
+            'email' => 'martos.biel@example.com',
+            'dni' => '25180305-C',
+            'f_nac' => '1981-07-02',
+        ]);
+
+        Alumno::create([
+            'nombre' => 'Iker',
+            'apellidos' => 'Sepulveda',
+            'email' => 'rocio02@example.org',
+            'dni' => '74860851-Z',
+            'f_nac' => '2005-01-12',
+        ]);
+
+        Alumno::create([
+            'nombre' => 'Dr. Nicolas',
+            'apellidos' => 'Negron',
+            'email' => 'salvador.eduardo@example.org',
+            'dni' => '34775437-N',
+            'f_nac' => '1978-06-02',
         ]);
     }
 }
+
+

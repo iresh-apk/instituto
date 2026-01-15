@@ -6,13 +6,13 @@
     <div class="flex items-center space-x-2 mr-4">
         <div class="dropdown dropdown-end">
             <div tabindex="0" role="button" class="btn btn-sm btn-neutral">
-                {{ app()->getLocale() == 'es' ? 'Espanol' : 'English' }}
+                {{ app()->getLocale() == 'es' ? 'Español' : 'English' }}
                 <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                 </svg>
             </div>
             <ul tabindex="0" class="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-32">
-                <li><a href="{{ route('lang.switch', 'es') }}" class="text-gray-800">Espanol</a></li>
+                <li><a href="{{ route('lang.switch', 'es') }}" class="text-gray-800">Español</a></li>
                 <li><a href="{{ route('lang.switch', 'en') }}" class="text-gray-800">English</a></li>
             </ul>
         </div>

@@ -6,13 +6,13 @@
     <title>Document</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
     <x-layouts.header />
 
     <x-layouts.nav />
 
-    <main class="bg-main h-main text-black">
+    <main class="bg-main text-black flex-grow">
         {{$slot}}
     </main>
 

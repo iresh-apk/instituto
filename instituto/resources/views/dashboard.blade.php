@@ -1,20 +1,28 @@
 <x-layouts.layout>
     <div class="container mx-auto p-6">
-        <h1 class="text-3xl font-bold text-gray-800 mb-2">{{ __('messages.dashboard') }}</h1>
-        <p class="text-gray-600 mb-8">{{ __('messages.welcome_title') }}, {{ Auth::user()->name }}!</p>
+        {{-- Mostrar rol del usuario --}}
+        <div class="mb-6 flex items-center gap-4">
+            <span class="text-gray-600">Bienvenido, <strong>{{ auth()->user()->name }}</strong></span>
+            <span class="badge badge-primary badge-lg">
+                Rol: {{ auth()->user()->getRoleNames()->first() ?? 'Sin rol' }}
+            </span>
+        </div>
+
+
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <x-dashboard-card 
-                :title="__('messages.student_management')" 
-                :description="__('messages.student_management_desc')"
-                :route="route('alumnos.index')"
-                :buttonText="__('messages.view_students')">
-                <x-slot name="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
-                    </svg>
-                </x-slot>
-            </x-dashboard-card>
+            <div class="card bg-gradient-to-br from-gray-700 to-gray-900 text-white shadow-xl rounded-2xl overflow-hidden">
+                <div class="card-body p-6">
+                    <h2 class="card-title text-xl font-bold text-yellow-400">{{ __('messages.student_management') }}</h2>
+                    <p class="text-sm text-gray-300">{{ __('messages.student_management_desc') }}</p>
+                    <div class="flex justify-between items-end mt-4">
+                        <img src="https://img.freepik.com/free-vector/group-students-concept-illustration_114360-7638.jpg" alt="Estudiantes" class="h-28 rounded-lg">
+                        <a href="{{ route('alumnos.index') }}" class="btn btn-primary btn-sm">{{ __('messages.view_students') }}</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </x-layouts.layout>
+
+
